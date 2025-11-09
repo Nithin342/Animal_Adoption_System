@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="description" content="Animal Adoption Website - Adopt pets in India">
+    <title>Paws & Hearts - Animal Adoption Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🐾 Paws & Hearts</h1>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#favorites" class="nav-link">Favorites</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li id="dashboardLink" style="display: none;"><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                    <li id="uploadPetLink" style="display: none;"><a href="#" class="nav-link" onclick="openAddAnimalModal(); return false;">📤 Upload Pet</a></li>
+                    <li id="loginLink"><a href="#" class="nav-link" onclick="openLoginModal(); return false;">Login</a></li>
+                    <li id="logoutLink" style="display: none;"><a href="#" class="nav-link" onclick="handleLogout(); return false;">Logout</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Adopt, Don't Shop! ❤️</h2>
+            <p class="hero-subtitle">Give a loving home to a furry friend in need. Every adoption saves a life.</p>
+            <a href="#gallery" class="btn-primary">Find Your Companion</a>
+        </div>
+    </section>
+
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-wrapper">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="dog">Dogs</button>
+                    <button class="filter-btn" data-filter="cat">Cats</button>
+                    <button class="filter-btn" data-filter="rabbit">Rabbits</button>
+                </div>
+                <div class="search-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by name or breed..." aria-label="Search animals">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Our Furry Friends</h2>
+            <div id="animalGrid" class="animal-grid">
+            </div>
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>No animals found matching your search. 😢</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorites" class="favorites-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Your Favorites ❤️</h2>
+            <div id="favoritesGrid" class="animal-grid">
+            </div>
+            <div id="noFavorites" class="no-results">
+                <p>You haven't added any favorites yet. Start exploring! 🐾</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="form-section">
+        <div class="container">
+            <h2 class="section-title">Adoption Interest Form</h2>
+            <p class="section-subtitle">Fill out this form to express your interest in adopting a pet. We'll get back to you soon!</p>
+            <form id="adoptionForm" class="adoption-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact Number *</label>
+                    <input type="tel" id="contact" name="contact" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="petName">Selected Pet Name *</label>
+                    <input type="text" id="petName" name="petName" required aria-required="true" placeholder="Enter the name of the pet you're interested in">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Tell us about yourself and why you'd like to adopt..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Interest</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="animalModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" aria-label="Close modal">&times;</span>
+            <div id="modalBody" class="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <div id="thankYouModal" class="modal" style="display: none;">
+        <div class="modal-content modal-small">
+            <span class="modal-close" aria-label="Close modal">&times;</span>
+            <div class="thank-you-content">
+                <div class="thank-you-icon">🎉</div>
+                <h2>Thank You!</h2>
+                <p>Your adoption interest has been submitted successfully.</p>
+                <p>We'll contact you soon to discuss the next steps!</p>
+                <button class="btn-primary" onclick="closeThankYouModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content modal-small">
+            <span class="modal-close" aria-label="Close modal" onclick="closeLoginModal()">&times;</span>
+            <div class="login-content">
+                <h2>Login</h2>
+                <p class="login-subtitle">Choose your account type</p>
+                <div class="login-tabs">
+                    <button class="login-tab active" data-tab="adopter">Adopter</button>
+                    <button class="login-tab" data-tab="uploader">Animal Uploader</button>
+                </div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email *</label>
+                        <input type="email" id="loginEmail" name="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password *</label>
+                        <input type="password" id="loginPassword" name="loginPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="rememberMe"> Remember me
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p class="login-hint" id="loginHint"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section id="dashboard" class="dashboard-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Animal Management Dashboard</h2>
+            <div class="dashboard-actions">
+                <button class="btn-primary" onclick="openAddAnimalModal()" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    📤 Upload New Pet
+                </button>
+                <button class="btn-secondary" onclick="refreshAnimals()">Refresh List</button>
+            </div>
+            <div id="dashboardAnimals" class="animal-grid">
+            </div>
+        </div>
+    </section>
+
+    <div id="addAnimalModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close" aria-label="Close modal" onclick="closeAddAnimalModal()">&times;</span>
+            <div class="modal-body">
+                <h2 id="animalModalTitle">Add New Animal</h2>
+                <form id="addAnimalForm" class="adoption-form">
+                    <div class="form-group">
+                        <label for="animalName">Name *</label>
+                        <input type="text" id="animalName" name="animalName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalType">Type *</label>
+                        <select id="animalType" name="animalType" required>
+                            <option value="">Select Type</option>
+                            <option value="dog">Dog</option>
+                            <option value="cat">Cat</option>
+                            <option value="rabbit">Rabbit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalBreed">Breed *</label>
+                        <input type="text" id="animalBreed" name="animalBreed" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalAge">Age *</label>
+                        <input type="text" id="animalAge" name="animalAge" required placeholder="e.g., 2 years">
+                    </div>
+                    <div class="form-group">
+                        <label for="animalImage">Image URL or Upload Image *</label>
+                        <input type="text" id="animalImage" name="animalImage" placeholder="https://... or upload image below">
+                        <input type="file" id="animalImageUpload" name="animalImageUpload" accept="image/*" style="margin-top: 0.5rem;">
+                        <small style="display: block; margin-top: 0.5rem; opacity: 0.7;">You can either enter an image URL or upload an image file (JPG, PNG, etc.)</small>
+                        <div id="imagePreview" style="margin-top: 1rem; display: none;">
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 500;">Image Preview:</p>
+                            <img id="previewImg" src="" alt="Preview" style="max-width: 200px; max-height: 200px; border-radius: 10px; border: 2px solid var(--color-mint);">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalDescription">Description *</label>
+                        <textarea id="animalDescription" name="animalDescription" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="animalLocation">Location *</label>
+                        <input type="text" id="animalLocation" name="animalLocation" required placeholder="City, State">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="animalVaccinated" name="animalVaccinated"> Vaccinated
+                        </label>
+                    </div>
+                    <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 1rem;" id="uploaderNote">
+                        <strong>Note:</strong> Your contact details will be automatically added as the uploader contact.
+                    </p>
+                    <input type="hidden" id="editAnimalId" value="">
+                    <button type="submit" class="btn-primary">Save Animal</button>
+                    <button type="button" class="btn-secondary" onclick="closeAddAnimalModal()">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🐾 Paws & Hearts</h3>
+                    <p>Adopt, don't shop ❤️</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">Facebook</a>
+                        <a href="#" aria-label="Instagram">Instagram</a>
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: nithinsekar30@gmail.com</p>
+                    <p>Phone: 6379146933</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Nithin. Made with ❤️ for animal welfare in India.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('error', function(e) {
+            console.error('JavaScript Error:', e.message, 'at', e.filename, 'line', e.lineno);
+        });
+    </script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        if (typeof animalsData === 'undefined') {
+            console.error('Critical Error: animalsData not loaded');
+            document.body.innerHTML = '<div style="padding: 2rem; text-align: center;"><h1>Error Loading Page</h1><p>Please check the browser console for details.</p><p>Make sure all files (data.js, script.js, style.css) are in the same folder as index.html</p></div>';
+        }
+    </script>
+</body>
+</html>
